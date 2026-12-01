@@ -36,8 +36,8 @@ h1{margin:0;font:650 80px/.96 var(--sans);letter-spacing:-.045em;text-wrap:balan
 .agent.in{opacity:1}
 .agent.drag{transition:translate .45s cubic-bezier(.3,.7,.4,1)}
 .agent svg{display:block;width:17px;height:20px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))}
-.agent path{fill:var(--blue);stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
-.agent span{position:absolute;left:13px;top:17px;padding:3px 9px 4px;border-radius:999px;background:var(--blue);color:var(--ground);font:600 12px/1.2 var(--sans);white-space:nowrap}
+.agent path{fill:#111;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.agent span{position:absolute;left:13px;top:17px;padding:3px 9px 4px;border-radius:999px;background:#111;color:#fff;font:600 12px/1.2 var(--sans);white-space:nowrap}
 .piece.in{animation:pop .36s both}
 @keyframes pop{0%{opacity:0;scale:.82;animation-timing-function:cubic-bezier(.3,.9,.4,1)}50%{opacity:1;scale:1.05;animation-timing-function:cubic-bezier(.5,0,.5,1)}75%{scale:.985}100%{opacity:1;scale:1}}
 .print{position:relative;display:block;width:100%;height:100%}
@@ -51,13 +51,14 @@ h1{margin:0;font:650 80px/.96 var(--sans);letter-spacing:-.045em;text-wrap:balan
 .pen path{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .pen.in path{transition:stroke-dashoffset .5s cubic-bezier(.3,.7,.4,1);stroke-dashoffset:0}
 .label{position:absolute;top:-22px;left:2px;font:500 12px/1 var(--sans);color:#8a8170}
-section.try{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:start;padding:150px 0 40px}
-#try-h{min-height:2.1em}#try-p{min-height:6.2em}
-.shot{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.35)}
-.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+section.try{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:56px;align-items:center;padding:150px 0 40px}
+.copy{display:grid}.copy>div{grid-area:1/1;visibility:hidden}.copy>.on{visibility:visible}
+.shot{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.35)}
+.shot img{position:absolute;display:block;max-width:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .shot{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px -24px rgba(0,0,0,.6)}}
 h2{margin:0 0 14px;font:650 40px/1.05 var(--sans);letter-spacing:-.035em}
 .try p{margin:0 0 26px;opacity:.82}
-.list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.list{display:grid;grid-template-columns:1fr;gap:0}
 .list a{display:block;cursor:pointer;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
 .list b{display:block;font-weight:600;font-size:16px}
 .list span{display:block;color:var(--mute);font-size:14.5px;line-height:1.4}
@@ -67,7 +68,7 @@ h2{margin:0 0 14px;font:650 40px/1.05 var(--sans);letter-spacing:-.035em}
 .end p{color:var(--mute);margin:0 0 26px}
 .pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:600;text-decoration:none}
 footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;padding:40px 0 48px;border-top:1px solid var(--line)}
-@media (max-width:760px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;gap:20px;padding:56px 0 28px}h1{font-size:46px}.scene{height:300px;border-radius:20px}section.try{grid-template-columns:1fr;padding:90px 0 20px}.list{grid-template-columns:1fr}.end{padding:110px 0 40px}.end h2{font-size:38px}}
+@media (max-width:760px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;gap:20px;padding:56px 0 28px}h1{font-size:46px}.scene{height:300px;border-radius:20px}section.try{grid-template-columns:1fr;gap:24px;padding:90px 0 20px}.try-text{display:contents}.copy{order:1}.shot{order:2;border-radius:12px}.list{order:3;grid-template-columns:1fr 1fr;gap:0 16px}.list a{padding:12px 0}.list b{font-size:15px}.list span{font-size:13.5px}.end{padding:110px 0 40px}.end h2{font-size:38px}}
 </style>
 
 <div class="wrap">
@@ -81,10 +82,8 @@ footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14
   <div class="scene" id="scene"></div>
 
   <section class="try" id="try">
-    <div class="shot"><img id="shot" src="img/markup.jpg" alt="Clipbook: a checkout prototype marked up in red, with the Send back sheet open"></div>
-    <div>
-      <h2 id="try-h">Mark it up, send it back</h2>
-      <p id="try-p">Circle the button, cross out the field, stick a note on it. Your agent gets one picture and a list, and sends the next version.</p>
+    <div class="try-text">
+      <div class="copy" id="copy"></div>
       <div class="list">
         <a class="on" href="#try" data-k="markup"><b>Mark it up</b><span>Pen, notes, Send back.</span></a>
         <a href="#try" data-k="live"><b>Live cards</b><span>Pages your agent sends still work.</span></a>
@@ -92,6 +91,7 @@ footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14
         <a href="#try" data-k="reading"><b>Cut from what you read</b><span>Lasso a quote from a page.</span></a>
       </div>
     </div>
+    <div class="shot"><img id="shot" src="img/markup.jpg" alt="Clipbook: a checkout prototype marked up in red, with the Send back sheet open"></div>
   </section>
 
   <div class="end" id="get">
@@ -250,14 +250,19 @@ function chart(b, w, h, R) {
 
   // the product, shown as itself
   const SHOTS = {
-    markup: ['Mark it up, send it back', 'Circle the button, cross out the field, stick a note on it. Your agent gets one picture and a list, and sends the next version.', true],
-    live: ['Pages that still work', 'Press Run and a card is a live page your agent made. Click off it and it’s a card again.', true],
-    timeline: ['See the book as it was', 'Press T and scrub back through the day. Later cards fade out until you let go.', true],
-    reading: ['Cut from what you read', 'Open an article beside the canvas, lasso a quote, and it lands as a clipping with a link back.', false],
+    // [heading, line, has a dark shot, crop: zoom and the top-left corner as fractions of the shot]
+    markup: ['Mark it up, send it back', 'Circle the button, cross out the field, stick a note on it. Your agent gets one picture and a list, and sends the next version.', true, [1.35, .03, .2]],
+    live: ['Pages that still work', 'Press Run and a card is a live page your agent made. Click off it and it’s a card again.', true, [1.4, .02, .22]],
+    timeline: ['See the book as it was', 'Press T and scrub back through the day. Later cards fade out until you let go.', true, [1.15, .03, .12]],
+    reading: ['Cut from what you read', 'Open an article beside the canvas, lasso a quote, and it lands as a clipping with a link back.', false, [1.25, 0, .05]],
   };
   const dark = matchMedia('(prefers-color-scheme: dark)'), shot = document.getElementById('shot'); let cur = 'markup';
-  const showShot = (key) => { cur = key; const [h, p, hasDark] = SHOTS[key]; shot.src = `img/${key}${hasDark && dark.matches ? '-dark' : ''}.jpg`; shot.alt = 'Clipbook: ' + h;
-    document.getElementById('try-h').textContent = h; document.getElementById('try-p').textContent = p;
+  // every heading and line sits in the same cell, so the section keeps the height of the longest and never jumps
+  const copy = document.getElementById('copy');
+  Object.entries(SHOTS).forEach(([key, [h, p]]) => { const d = document.createElement('div'); d.dataset.k = key; d.innerHTML = '<h2></h2><p></p>'; d.firstChild.textContent = h; d.lastChild.textContent = p; copy.append(d); });
+  const showShot = (key) => { cur = key; const [h, , hasDark, [z, x, y]] = SHOTS[key]; shot.src = `img/${key}${hasDark && dark.matches ? '-dark' : ''}.jpg`; shot.alt = 'Clipbook: ' + h;
+    Object.assign(shot.style, { width: z * 100 + '%', left: -x * z * 100 + '%', top: -y * z * 100 + '%' });
+    copy.querySelectorAll('[data-k]').forEach((d) => d.classList.toggle('on', d.dataset.k == key));
     document.querySelectorAll('.list a').forEach((a) => a.classList.toggle('on', a.dataset.k == key)); };
   document.querySelectorAll('.list a').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showShot(a.dataset.k); }));
   dark.addEventListener?.('change', () => showShot(cur)); showShot('markup');
