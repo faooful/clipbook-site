@@ -6,6 +6,9 @@
 <meta property="og:title" content="Clipbook: a local canvas for your agents">
 <meta property="og:description" content="Give any agent a local canvas, and keep everything it makes.">
 <meta property="og:image" content="https://faooful.github.io/clipbook-site/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="128x128" href="favicon-128.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>Clipbook: a local canvas for your agents</title>
 <script>
@@ -1185,6 +1188,19 @@ body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top,0px) env
   .agent-pill{top:8px;max-width:calc(100% - 16px);font-size:12px}
   .welcome{display:none}
 }
+
+/* ---- Page, not app: no app rail or terminal, just the mark and one button over the canvas ---- */
+.rail,.term-pane,.term-divider{display:none!important}
+main{padding:0}
+.canvas-pane{border-radius:0}
+.site-top{position:fixed;z-index:30;top:calc(14px + env(safe-area-inset-top,0px));left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.site-top>*{pointer-events:auto}
+.site-mark{font:550 17px/1 var(--sans);letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:baseline;gap:1px;padding:9px 12px;border-radius:999px;background:var(--chrome);box-shadow:0 1px 2px var(--shadow-up),0 0 0 1px var(--hairline,rgba(0,0,0,.06))}
+.site-mark .sm-tilde{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;color:#2b3bf5;font-weight:500}
+:root[data-theme="dark"] .site-mark .sm-tilde{color:#8aa4ff}
+.site-top .get-btn{height:36px;padding:0 16px;border-radius:999px;font-size:14px}
+.agent-pill{top:16px}
+@media (max-width:700px){.agent-pill{top:64px!important}.site-top{left:10px;right:10px}}
 @media (prefers-reduced-motion:reduce){.item.printing .art-card,.item.printing .ink-blue,.item.printing .ink-red,.caret{animation:none}}
 </style>
 
@@ -1227,6 +1243,8 @@ body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top,0px) env
   </button>
   <button type="button" class="get-btn" id="get-btn">Get Clipbook</button>
 </header>
+
+<div class="site-top"><a class="site-mark" href="./" aria-label="Clipbook"><span class="sm-tilde">~/</span>Clipbook</a><button type="button" class="get-btn" id="site-get">Get Clipbook</button></div>
 
 <main>
   <section class="book-view" id="book-view" data-term="right">
@@ -1686,7 +1704,7 @@ const DEFS = [
     html: `<div class="print" id="hero-art"></div>
       <span class="eyebrow">A local canvas for Claude Code, Codex and pi</span>
       <h1>Give any agent a local canvas, and <em>keep everything it makes.</em></h1>
-      <p class="lead">This page is a Clipbook book. The agent in the terminal built it by sending cards, and it’s still there. Ask it for something, open the panel and cut out a quote, or scrub the timeline back.</p>
+      <p class="lead">This page is a Clipbook book. An agent built it by sending cards, one per section, and they’re still here. Drag them around, draw on them, or press T and scrub back through the day.</p>
       <div class="row"><button class="pbtn" data-go="download">Get Clipbook</button><button class="qbtn" data-act="replay">Watch it build again</button></div>`,
     init: () => makePrint($('#hero-art'), 600, 270, drawHero, { cell: 4.2, seed: 1 }) },
   { id: 'n1', title: 'step-1.md', note: true, x: 720, y: 30, color: NOTE_COLORS[0], rot: -1.5, html: '<b>1 · Connect an agent</b>The Claude Code plugin, the MCP server, or <code>clipbook send</code> from any shell.' },
@@ -1720,7 +1738,7 @@ const DEFS = [
 cd desktop/src-tauri &amp;&amp; cargo run</pre>
       <div class="row"><a class="pbtn" href="${SITE}" target="_blank" rel="noopener">Open on GitHub</a><span style="font-size:12px;color:#6b665d">Node 22+ and Rust</span></div>`,
     init: () => makePrint($('#icon-art'), 96, 96, drawIcon, { cell: 3, seed: 4 }) },
-  { id: 'n4', title: 'try-it.md', note: true, x: 1440, y: 830, color: NOTE_COLORS[3], rot: 1.6, w: 240, h: 200, html: '<b>Try it here</b>Ask the terminal for a poster. Open <u>Panel</u> and lasso the essay. Press <u>T</u> and drag back through the day.' },
+  { id: 'n4', title: 'try-it.md', note: true, x: 1440, y: 830, color: NOTE_COLORS[3], rot: 1.6, w: 240, h: 200, html: '<b>Try it here</b>Drag a card. Draw on one with the pen. Press <u>T</u> and drag back through the day.' },
 ];
 const ORDER = ['n1', 'n2', 'n3', 'live', 'p1', 'p2', 'p3', 'install', 'local', 'download', 'n4'];
 const LINKS = [['n1', 'n2'], ['n2', 'n3'], ['p1', 'p2'], ['p2', 'p3']];
@@ -2010,7 +2028,9 @@ tin.addEventListener('keydown', (e) => { if (e.key == 'ArrowUp' && hist.length) 
 $$('.term-agents button').forEach((b) => (b.onclick = () => { if (!built && !building) story(); }));
 $('#term-new').onclick = () => status('In the app, + opens another terminal: Claude Code, Codex, pi or a shell.');
 $('#term-folder').onclick = () => status('Each book remembers the folder its terminal starts in.');
-function showTerm(on) { termPane.hidden = !on; $('#term-divider').hidden = !on; $('#term-btn').setAttribute('aria-pressed', on); }
+// The site keeps the scripted agent but not its terminal: the page should read as a page, not as the app.
+function showTerm() { termPane.hidden = true; $('#term-divider').hidden = true; }
+showTerm();
 $('#term-btn').onclick = () => showTerm(termPane.hidden);
 $('#term-hide').onclick = () => showTerm(false);
 $('#term-side').onclick = () => { view.dataset.term = view.dataset.term == 'bottom' ? 'right' : 'bottom'; };
@@ -2060,6 +2080,7 @@ document.addEventListener('click', () => { $('#export-menu').hidden = true; });
 $('#export-md').onclick = () => openMd();
 $('#export-get').onclick = () => flyTo([byId('download')], 40, 1);
 $('#get-btn').onclick = () => { $('#md-view').hidden = true; if (byId('download').pending) { for (const id of ORDER) { const it = byId(id); if (it.pending) arrive(it, { at: new Date(Date.now() - AGO[id] * 60000), quiet: true }); } } flyTo([byId('download')], 30, 1); };
+$('#site-get').onclick = () => $('#get-btn').click();
 $('#agent-btn').onclick = () => { showTerm(true); tin.focus(); };
 $('#tab-books').onclick = () => status('Books: every scrapbook you keep. This site is one book, called Home.');
 
@@ -2074,7 +2095,6 @@ document.addEventListener('keydown', (e) => {
   if (mod && k == 'z') { e.preventDefault(); (e.shiftKey ? $('#redo') : $('#undo')).click(); return; }
   if (mod && k == '\\') { e.preventDefault(); $('#panel-btn').click(); return; }
   if (mod && k == '0') { e.preventDefault(); $('#zoom-label').click(); return; }
-  if (e.ctrlKey && k == '`') { $('#term-btn').click(); return; }
   if (mod) return;
   if (k == 'v') setTool('select'); else if (k == 'p') setTool('pen'); else if (k == 'n') setTool('note'); else if (k == 'a') setTool('arrow'); else if (k == 'g') setTool('group');
   else if (k == 't') toggleTimeline();
