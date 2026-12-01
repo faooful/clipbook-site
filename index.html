@@ -1095,12 +1095,20 @@ body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top,0px) env
 .pbtn:hover{background:#000}
 .qbtn{height:34px;padding:0 12px;border-radius:8px;border:1px solid #d3cfc6;color:#1f1d1a;display:inline-flex;align-items:center;font-size:13.5px;text-decoration:none}
 .qbtn:hover{background:rgba(31,29,26,.06)}
-.art-body .loop{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.art-body .loop li{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;background:#f1eee7;border:1px solid #e1ded7;font:600 13.5px/1.25 var(--sans);color:#1f1d1a}
-.art-body .loop b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2b3bf5;color:#fff;font:700 12px/1 var(--sans)}
-.art-body .loop li:nth-child(2) b{background:#c8402e}
+.art-body .cli{margin:2px 0 4px;padding:12px 14px;border-radius:8px;background:#f3ead6;border:1px solid #d9cdb2;font:12.5px/1.7 ui-monospace,"JetBrains Mono",Menlo,monospace;color:#1f1d1a;overflow-x:auto}
+.art-body .cli .cl{white-space:pre-wrap}
+.art-body .cli .k-dim{color:#7a705c}
+.art-body .cli .k-cmd{color:#1f1d1a;margin-left:.6em}
+.art-body .cli .k-pr{color:#7a705c}
+.art-body .cli .k-dot{color:#2b3bf5}
+.art-body .cli .k-tool{color:#2b3bf5;font-weight:600}
+.art-body .cli .k-arg{color:#57534b}
+.art-body .cli .k-sub{color:#7a705c;padding-left:1.4em}
+.art-body .cli .k-you{margin:6px 0;padding:6px 10px;border-left:2px solid #c8402e;background:rgba(200,64,46,.07);color:#8f2c1f;font-family:var(--sans);font-size:13px;line-height:1.4;display:flex;align-items:center;gap:8px}
+.art-body .cli .k-you svg{flex:none;width:22px;height:14px;fill:none;stroke:#c8402e;stroke-width:1.6;stroke-linecap:round}
+.art-body .cli .k-you b{font-weight:650}
 .art-body .hint{font-size:12.5px;color:#6b665d}
-@media (max-width:700px){.art-body .loop{grid-template-columns:1fr;gap:5px}.art-body .loop li{padding:5px 8px}}
+@media (max-width:700px){.art-body .cli{font-size:11px;padding:10px}}
 .art-body pre{margin:0;padding:11px 12px;border-radius:8px;background:#f1eee7;border:1px solid #e1ded7;font:11.5px/1.6 var(--mono);color:#2b2823;white-space:pre-wrap;word-break:break-word;position:relative}
 .art-body pre i{font-style:normal;color:#8a857b}
 .art-body pre .cp{position:absolute;top:6px;right:6px;height:22px;padding:0 8px;border-radius:6px;background:rgba(31,29,26,.1);font:11px var(--sans);color:#1f1d1a}
@@ -1713,7 +1721,17 @@ const DEFS = [
       <span class="eyebrow">A Mac app for Claude Code, Codex and pi</span>
       <h1>Give any agent a local canvas, and <em>keep everything it makes.</em></h1>
       <p class="lead">When your coding agent makes a prototype, a page or a picture, it sends it to Clipbook as a card. You look at it, mark it up, and send it back. Every version stays, in a folder on your Mac.</p>
-      <ol class="loop"><li><b>1</b><span>Your agent sends it</span></li><li><b>2</b><span>You mark it up</span></li><li><b>3</b><span>It goes back to the agent</span></li></ol>
+      <div class="cli" aria-label="A session with Claude Code and Clipbook">
+        <div class="cl k-dim">~/pricing <span class="k-cmd">claude</span></div>
+        <div class="cl"><span class="k-pr">&gt;</span> mock up a pricing page and send it to Clipbook</div>
+        <div class="cl"><span class="k-dot">⏺</span> <span class="k-tool">clipbook · add_to_book</span> <span class="k-arg">pricing.html → “Pricing”</span></div>
+        <div class="cl k-sub">⎿ v1 is on your canvas</div>
+        <div class="cl k-you"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M11 1.5C5 1.5 1.5 4 1.5 7s3.6 5.5 9.5 5.5S20.5 10 20.5 7 16 1 9 2.4"/></svg><span>In Clipbook you circle the header, write “too loud”, press <b>Send back</b></span></div>
+        <div class="cl"><span class="k-dot">⏺</span> <span class="k-tool">clipbook · get_feedback</span> <span class="k-arg">key: “pricing”</span></div>
+        <div class="cl k-sub">⎿ ① circle on the header: “too loud”</div>
+        <div class="cl"><span class="k-dot">⏺</span> <span class="k-tool">clipbook · add_to_book</span> <span class="k-arg">pricing.html, key: “pricing”</span></div>
+        <div class="cl k-sub">⎿ v2 stacked beside v1</div>
+      </div>
       <div class="row"><button class="pbtn" data-go="download">Get Clipbook</button><button class="qbtn" data-act="replay">Watch it build again</button></div>
       <p class="hint">This page is a Clipbook book too: an agent sent each section as a card. Drag them around, or press T to scrub back.</p>`,
     init: () => makePrint($('#hero-art'), 600, 270, drawHero, { cell: 4.2, seed: 1 }) },
@@ -1733,22 +1751,22 @@ const DEFS = [
   { id: 'p1', title: 'poster.html', key: 'poster', v: 1, x: 1200, y: 300, cw: 300, poster: { text: 'Keep it', variant: 0 } },
   { id: 'p2', title: 'poster.html', key: 'poster', v: 2, x: 1580, y: 300, cw: 300, poster: { text: 'Keep everything', variant: 1 } },
   { id: 'p3', title: 'poster.html', key: 'poster', v: 3, x: 1960, y: 300, cw: 300, poster: { text: 'Keep everything it makes', variant: 2 } },
-  { id: 'install', title: 'install.sh', x: 0, y: 800, cw: 470,
+  { id: 'install', title: 'install.sh', x: 0, y: 1000, cw: 470,
     html: `<span class="eyebrow">Connect your agent</span><h2>Two lines, then ask it to send</h2>
       <div class="seg" id="iseg"><button aria-pressed="true" data-t="code">Claude Code</button><button aria-pressed="false" data-t="codex">Codex</button><button aria-pressed="false" data-t="send">pi · any shell</button></div>
       <pre id="icode"></pre>
       <p>Or skip setup: start Claude Code, Codex or pi from Clipbook’s own terminal, beside the canvas. They’re connected already.</p>`,
     init: () => { $$('#iseg button').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); setInstall(b.dataset.t); })); setInstall('code'); } },
-  { id: 'local', title: 'local.md', x: 560, y: 820, cw: 300,
+  { id: 'local', title: 'local.md', x: 560, y: 1020, cw: 300,
     html: `<div class="tilde">~/</div><h2>It’s your folder.</h2><div class="facts"><div>Books live on your Mac. No account, no cloud.</div><div>Live cards run boxed in. They can’t reach your books or your files.</div><div>Export any book as Markdown or PDF, in reading order.</div></div>` },
-  { id: 'download', title: 'download.html', x: 940, y: 820, cw: 420,
+  { id: 'download', title: 'download.html', x: 940, y: 1020, cw: 420,
     html: `<div class="print" id="icon-art" style="width:96px"></div><h2>Get Clipbook</h2>
       <p>For Mac. Free and MIT licensed. A packaged build is on the way; today it builds from source in two lines.</p>
       <pre><button class="cp" data-copy="npm install && cd desktop/src-tauri && cargo run">Copy</button>npm install
 cd desktop/src-tauri &amp;&amp; cargo run</pre>
       <div class="row"><a class="pbtn" href="${SITE}" target="_blank" rel="noopener">Open on GitHub</a><span style="font-size:12px;color:#6b665d">Node 22+ and Rust</span></div>`,
     init: () => makePrint($('#icon-art'), 96, 96, drawIcon, { cell: 3, seed: 4 }) },
-  { id: 'n4', title: 'try-it.md', note: true, x: 1440, y: 830, color: NOTE_COLORS[3], rot: 1.6, w: 240, h: 200, html: '<b>Try it here</b>Drag a card. Draw on one with the pen. Press <u>T</u> and drag back through the day.' },
+  { id: 'n4', title: 'try-it.md', note: true, x: 1440, y: 1030, color: NOTE_COLORS[3], rot: 1.6, w: 240, h: 200, html: '<b>Try it here</b>Drag a card. Draw on one with the pen. Press <u>T</u> and drag back through the day.' },
 ];
 const ORDER = ['n1', 'n2', 'n3', 'live', 'p1', 'p2', 'p3', 'install', 'local', 'download', 'n4'];
 const LINKS = [['n1', 'n2'], ['n2', 'n3'], ['p1', 'p2'], ['p2', 'p3']];
