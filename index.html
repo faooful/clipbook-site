@@ -1965,23 +1965,24 @@ function handTo(it) {
 let building = false, built = false;
 async function story() {
   building = true;
-  const start = $('#term-start'), btn = $('[data-agent="claude"]', start);
-  await sleep(700); btn.classList.add('picked'); await sleep(450);
+  // No visible terminal on the site, so no typing: cards start landing at once, a beat apart,
+  // and if the visitor starts moving round the canvas, the rest land straight away.
+  const start = $('#term-start');
   start.hidden = true; $('#term-screen').hidden = false; tab('claude');
   line(`<div class="welcome"><span class="r">✻</span> Welcome to <b>Claude Code</b><br><span class="d">cwd: ~/clipbook-site · clipbook MCP connected · sending to “Home”</span></div>`);
-  await sleep(250);
-  await typeIn('make the Clipbook homepage as cards on this canvas, one per section');
-  await sleep(300);
+  line('<span class="d">&gt;</span> make the Clipbook homepage as cards on this canvas, one per section');
   line('<span class="g">⏺</span> I’ll send each section to <b>Home</b> as its own card. hero.html is already there.');
+  let rush = false; const hurry = () => { rush = true; };
+  stage.addEventListener('pointerdown', hurry, { once: true }); stage.addEventListener('wheel', hurry, { once: true, passive: true });
   const total = ORDER.length;
+  await sleep(250);
   for (const [i, id] of ORDER.entries()) {
-    await sleep(520);
+    if (!rush) await sleep(i < 3 ? 140 : 220);
     const it = byId(id); const ago = AGO[id];
     pill(`<b>Claude Code</b> <span>is adding to Home · ${i + 1} of ${total}</span>`, { working: true });
     tool(it.title || 'note', arrivals.length + 1, it.v > 1 ? `, key: "poster"` : '');
     arrive(it, { at: new Date(Date.now() - ago * 60000) });
   }
-  await sleep(250);
   line(`<span class="g">⏺</span> Done: ${total} cards in Home. Ask me for something and it lands on the canvas.`);
   line('  <span class="d">Drag any card in here to hand me its file.</span>');
   pill(`<b>${total} cards</b> <span>arrived from Claude Code</span>`, { show: true });
@@ -2121,7 +2122,7 @@ apply();
 requestAnimationFrame(() => openingView());
 const relayout = () => { for (const it of items) if (it.kind == 'art') { const was = it.el.hidden; it.el.hidden = false; layoutArt(it); it.el.hidden = was; } drawArrows(); for (const it of items) if (it.poster) { /* fonts changed the poster type */ it.el.querySelector('.print')?._render(); } };
 if (document.fonts?.ready) document.fonts.ready.then(relayout);
-setTimeout(() => { if (!built && !building) story(); }, REDUCE ? 0 : 900);
+setTimeout(() => { if (!built && !building) story(); }, REDUCE ? 0 : 300);
 })();
 
 </script>
