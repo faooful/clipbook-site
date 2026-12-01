@@ -22,16 +22,22 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 header.top{display:flex;align-items:center;justify-content:space-between;height:72px}
 .mark{font:550 18px/1 var(--sans);letter-spacing:-.02em;text-decoration:none}
-.mark i{font:500 17px/1 var(--mono);font-style:normal;color:var(--blue)}
+.mark{display:inline-flex;align-items:center;gap:9px}.mark img{width:26px;height:26px;border-radius:6px}
+.foot-mark{display:inline-flex;align-items:center;gap:7px}.foot-mark img{width:16px;height:16px;border-radius:4px}
 .ink{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer}
 .ink span{display:flex;gap:2px}.ink b{width:7px;height:7px;border-radius:50%;background:var(--blue)}.ink b+b{background:var(--red)}
 .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end;padding:120px 0 48px}
-.hero small{display:block;color:var(--mute);font-size:15px;margin-bottom:18px}
 h1{margin:0;font:650 80px/.96 var(--sans);letter-spacing:-.045em;text-wrap:balance}
 .hero p{margin:0 0 8px;color:var(--ink);opacity:.82;font-size:19px;line-height:1.55;max-width:30em}
 .scene{position:relative;height:440px;border-radius:28px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--edge);overflow:hidden}
 .scene::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,31,.13) 1px,transparent 1.3px);background-size:22px 22px}
-.piece{position:absolute;opacity:0}
+.piece{position:absolute;opacity:0;transition:translate .45s cubic-bezier(.3,.7,.4,1)}
+.agent{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:translate .8s cubic-bezier(.5,0,.2,1),opacity .3s}
+.agent.in{opacity:1}
+.agent.drag{transition:translate .45s cubic-bezier(.3,.7,.4,1)}
+.agent svg{display:block;width:17px;height:20px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))}
+.agent path{fill:var(--blue);stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.agent span{position:absolute;left:13px;top:17px;padding:3px 9px 4px;border-radius:999px;background:var(--blue);color:var(--ground);font:600 12px/1.2 var(--sans);white-space:nowrap}
 .piece.in{animation:pop .36s both}
 @keyframes pop{0%{opacity:0;scale:.82;animation-timing-function:cubic-bezier(.3,.9,.4,1)}50%{opacity:1;scale:1.05;animation-timing-function:cubic-bezier(.5,0,.5,1)}75%{scale:.985}100%{opacity:1;scale:1}}
 .print{position:relative;display:block;width:100%;height:100%}
@@ -45,12 +51,10 @@ h1{margin:0;font:650 80px/.96 var(--sans);letter-spacing:-.045em;text-wrap:balan
 .pen path{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .pen.in path{transition:stroke-dashoffset .5s cubic-bezier(.3,.7,.4,1);stroke-dashoffset:0}
 .label{position:absolute;top:-22px;left:2px;font:500 12px/1 var(--sans);color:#8a8170}
-.caption{display:flex;justify-content:space-between;gap:24px;padding:16px 6px 0;color:var(--mute);font-size:14.5px}
-.caption .now::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:9px;vertical-align:1px;animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-section.try{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;padding:150px 0 40px}
+section.try{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:start;padding:150px 0 40px}
+#try-h{min-height:2.1em}#try-p{min-height:6.2em}
 .shot{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 60px -24px rgba(0,0,0,.35)}
-.shot img{display:block;width:100%}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 h2{margin:0 0 14px;font:650 40px/1.05 var(--sans);letter-spacing:-.035em}
 .try p{margin:0 0 26px;opacity:.82}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
@@ -63,19 +67,18 @@ h2{margin:0 0 14px;font:650 40px/1.05 var(--sans);letter-spacing:-.035em}
 .end p{color:var(--mute);margin:0 0 26px}
 .pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:600;text-decoration:none}
 footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;padding:40px 0 48px;border-top:1px solid var(--line)}
-@media (max-width:760px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;gap:20px;padding:56px 0 28px}h1{font-size:46px}.scene{height:300px;border-radius:20px}section.try{grid-template-columns:1fr;padding:90px 0 20px}.list{grid-template-columns:1fr}.caption{flex-direction:column;gap:4px}.end{padding:110px 0 40px}.end h2{font-size:38px}}
+@media (max-width:760px){.wrap{padding:0 18px}.hero{grid-template-columns:1fr;gap:20px;padding:56px 0 28px}h1{font-size:46px}.scene{height:300px;border-radius:20px}section.try{grid-template-columns:1fr;padding:90px 0 20px}.list{grid-template-columns:1fr}.end{padding:110px 0 40px}.end h2{font-size:38px}}
 </style>
 
 <div class="wrap">
-  <header class="top"><a class="mark" href="./"><i>~/</i>Clipbook</a><button class="ink" id="ink" aria-label="Change the ink" title="Change the ink"><span><b></b><b></b></span></button></header>
+  <header class="top"><a class="mark" href="./"><img src="favicon-128.png" alt="">Clipbook</a><button class="ink" id="ink" aria-label="Change the ink" title="Change the ink"><span><b></b><b></b></span></button></header>
 
   <div class="hero">
-    <div><small>Clipbook for Mac</small><h1>A canvas for your agents</h1></div>
+    <div><h1>A canvas for your agents</h1></div>
     <p>Clipbook is where my coding agents put what they make for me. Claude Code sends a prototype, I circle what’s wrong, and the next version lands beside it. All of it stays in a folder on my Mac.</p>
   </div>
 
   <div class="scene" id="scene"></div>
-  <div class="caption"><span class="now" id="now">Sending pricing.html to “Site”</span><span>Printed in one blue ink. Red for the point.</span></div>
 
   <section class="try" id="try">
     <div class="shot"><img id="shot" src="img/markup.jpg" alt="Clipbook: a checkout prototype marked up in red, with the Send back sheet open"></div>
@@ -95,7 +98,7 @@ footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14
     <h2>Free, and it lives on your Mac</h2>
     <p>Works with Claude Code, Codex and pi. The Mac download is on its way.</p>
   </div>
-  <footer><span><i style="font-style:normal;font-family:var(--mono);color:var(--blue)">~/</i>Clipbook · made by Joe</span><span>For Claude Code, Codex and pi</span></footer>
+  <footer><span class="foot-mark"><img src="favicon-32.png" alt="">Clipbook · made by Joe</span><span>For Claude Code, Codex and pi</span></footer>
 </div>
 
 <script>/* Riso helpers for the site mockups: draw tone masks, print them as dot screens in blue and red. */
@@ -208,13 +211,32 @@ function chart(b, w, h, R) {
   pen.innerHTML = `<path d="${d}"/><path d="M${X(552)} ${236 * k} L ${X(567)} ${244 * k} L ${X(556)} ${258 * k}"/>`;
   scene.append(pen); pen.querySelectorAll('path').forEach((p) => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
   const steps = [...P.slice(0, 4).map((p) => p.el), [note, pen], P[4].el];
-  const lines = ['Sending essay.pdf to “Site”', 'Cutting a quote from page 4', 'Sending signups.html', 'Sending pricing.html', 'You: “Make the middle one the hero.”', 'Printing pricing v2 beside v1'];
-  const now = document.getElementById('now'); let n = 0;
   const show = (i) => [steps[i]].flat().forEach((e) => e.classList.add('in'));
-  if (REDUCE) { steps.flat().forEach((e) => { e.classList.add('in'); e.style.opacity = 1; }); now.textContent = lines[5]; }
+  // my agent's cursor: it places each piece, steps aside for your note, then keeps nudging things into place
+  const agent = document.createElement('div'); agent.className = 'agent';
+  agent.innerHTML = '<svg viewBox="0 0 17 20"><path d="M1 1 L1 16 L5 12.5 L8 19 L10.6 17.8 L7.7 11.5 L13 11.5 Z"/></svg><span>My agent</span>';
+  scene.append(agent);
+  const seen = P.filter((p) => !p.el.hidden), at = (p) => [X(p.x + p.w * .55), (p.y + p.h * .42) * k];
+  const go = ([x, y]) => (agent.style.translate = `${Math.max(8, Math.min(W - 100, x))}px ${y}px`);
+  if (REDUCE) { steps.flat().forEach((e) => { e.classList.add('in'); e.style.opacity = 1; }); go(at(P[4])); agent.classList.add('in'); }
   else {
-    steps.forEach((s, i) => setTimeout(() => { show(i); now.textContent = lines[i]; n = i; }, 300 + i * 700));
-    setTimeout(() => setInterval(() => { n = (n + 1) % lines.length; now.textContent = lines[n]; }, 2600), 300 + steps.length * 700 + 1800);
+    go(narrow ? [X(700), 420 * k] : [X(20), 420 * k]);
+    const places = [P[0], P[1], P[2], P[3], null, P[4]];
+    steps.forEach((s, i) => setTimeout(() => {
+      show(i); agent.classList.add('in');
+      if (!places[i]) go([X(560) + 60 * k, 420 * k]); else if (!places[i].el.hidden) go(at(places[i]));
+    }, 300 + i * 700));
+    const off = new Map(); let j = 0;
+    setTimeout(() => setInterval(() => {
+      if (document.hidden) return;
+      const p = seen[j++ % seen.length], [x, y] = at(p);
+      agent.classList.remove('drag'); go([x, y]);
+      setTimeout(() => {
+        const [ox, oy] = off.get(p) || [0, 0], R = Math.random;
+        const nx = Math.round(-ox * .4 + (R() - .5) * 26), ny = Math.round(-oy * .4 + (R() - .5) * 14); off.set(p, [nx, ny]);
+        agent.classList.add('drag'); p.el.style.translate = `${nx * k}px ${ny * k}px`; go([x + (nx - ox) * k, y + (ny - oy) * k]);
+      }, 900);
+    }, 2000), 300 + steps.length * 700 + 600);
   }
 
   // the ink control reprints everything in another pair of riso inks
