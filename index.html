@@ -1116,7 +1116,9 @@ body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top,0px) env
 .print{position:relative;width:100%}
 .print canvas{position:absolute;inset:0;width:100%;height:100%}
 .ink-red{mix-blend-mode:multiply}
-.item.printing .art-card{animation:pass .7s steps(8,end) both}
+.item.printing,.item.agent-in,.item.dropping{animation:pop .62s both;transform-origin:50% 50%}
+/* Cards pop in: grow a touch past full size, then settle back with a small bounce. */
+@keyframes pop{0%{opacity:0;scale:.6;animation-timing-function:cubic-bezier(.2,.7,.3,1)}55%{opacity:1;scale:1.06;animation-timing-function:ease-in-out}78%{scale:.98;animation-timing-function:ease-in-out}100%{opacity:1;scale:1}}
 .item.printing .ink-blue{animation:reg 1s cubic-bezier(.2,.8,.2,1) both}
 .item.printing .ink-red{animation:reg2 1.2s cubic-bezier(.2,.8,.2,1) .15s both}
 @keyframes pass{from{clip-path:inset(-40px -40px 100% -40px)}to{clip-path:inset(-40px -40px -40px -40px)}}
@@ -1201,7 +1203,7 @@ main{padding:0}
 .site-top .get-btn{height:36px;padding:0 16px;border-radius:999px;font-size:14px}
 .agent-pill{top:16px}
 @media (max-width:700px){.agent-pill{top:64px!important}.site-top{left:10px;right:10px}}
-@media (prefers-reduced-motion:reduce){.item.printing .art-card,.item.printing .ink-blue,.item.printing .ink-red,.caret{animation:none}}
+@media (prefers-reduced-motion:reduce){.item.printing,.item.agent-in,.item.dropping,.item.printing .art-card,.item.printing .ink-blue,.item.printing .ink-red,.caret{animation:none}}
 </style>
 
 <header class="rail">
