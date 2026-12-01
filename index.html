@@ -1116,9 +1116,9 @@ body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top,0px) env
 .print{position:relative;width:100%}
 .print canvas{position:absolute;inset:0;width:100%;height:100%}
 .ink-red{mix-blend-mode:multiply}
-.item.printing,.item.agent-in,.item.dropping{animation:pop .62s both;transform-origin:50% 50%}
+.item.printing,.item.agent-in,.item.dropping{animation:pop .36s both;transform-origin:50% 50%}
 /* Cards pop in: grow a touch past full size, then settle back with a small bounce. */
-@keyframes pop{0%{opacity:0;scale:.6;animation-timing-function:cubic-bezier(.2,.7,.3,1)}55%{opacity:1;scale:1.06;animation-timing-function:ease-in-out}78%{scale:.98;animation-timing-function:ease-in-out}100%{opacity:1;scale:1}}
+@keyframes pop{0%{opacity:0;scale:.82;animation-timing-function:cubic-bezier(.3,.9,.4,1)}50%{opacity:1;scale:1.05;animation-timing-function:cubic-bezier(.5,0,.5,1)}75%{scale:.985;animation-timing-function:cubic-bezier(.5,0,.5,1)}100%{opacity:1;scale:1}}
 .item.printing .ink-blue{animation:reg 1s cubic-bezier(.2,.8,.2,1) both}
 .item.printing .ink-red{animation:reg2 1.2s cubic-bezier(.2,.8,.2,1) .15s both}
 @keyframes pass{from{clip-path:inset(-40px -40px 100% -40px)}to{clip-path:inset(-40px -40px -40px -40px)}}
