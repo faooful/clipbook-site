@@ -1718,9 +1718,7 @@ const INSTALL = {
 const DEFS = [
   { id: 'hero', title: 'hero.html', x: 0, y: 0, cw: mq.matches ? 380 : 620,
     html: `<div class="print" id="hero-art"></div>
-      <span class="eyebrow">A Mac app for Claude Code, Codex and pi</span>
       <h1>Give any agent a local canvas, and <em>keep everything it makes.</em></h1>
-      <p class="lead">When your coding agent makes a prototype, a page or a picture, it sends it to Clipbook as a card. You look at it, mark it up, and send it back. Every version stays, in a folder on your Mac.</p>
       <div class="cli" aria-label="A session with Claude Code and Clipbook">
         <div class="cl k-dim">~/pricing <span class="k-cmd">claude</span></div>
         <div class="cl"><span class="k-pr">&gt;</span> mock up a pricing page and send it to Clipbook</div>
@@ -1732,15 +1730,14 @@ const DEFS = [
         <div class="cl"><span class="k-dot">⏺</span> <span class="k-tool">clipbook · add_to_book</span> <span class="k-arg">pricing.html, key: “pricing”</span></div>
         <div class="cl k-sub">⎿ v2 stacked beside v1</div>
       </div>
-      <div class="row"><button class="pbtn" data-go="download">Get Clipbook</button><button class="qbtn" data-act="replay">Watch it build again</button></div>
-      <p class="hint">This page is a Clipbook book too: an agent sent each section as a card. Drag them around, or press T to scrub back.</p>`,
+      <div class="row"><button class="pbtn" data-go="download">Get Clipbook</button><button class="qbtn" data-act="replay">Watch it build again</button></div>`,
     init: () => makePrint($('#hero-art'), 600, 270, drawHero, { cell: 4.2, seed: 1 }) },
-  { id: 'n1', title: 'step-1.md', note: true, x: 720, y: 30, color: NOTE_COLORS[0], rot: -1.5, html: '<b>1 · Your agent sends it</b>Prototypes, pages, screenshots and PDFs land here as cards the moment it makes them.' },
-  { id: 'n2', title: 'step-2.md', note: true, x: 960, y: 70, color: NOTE_COLORS[1], rot: 1.2, html: '<b>2 · You mark it up</b>Circle things, scribble, write a note right on the card. No describing it in chat.' },
-  { id: 'n3', title: 'step-3.md', note: true, x: 1200, y: 30, color: NOTE_COLORS[2], rot: -0.8, html: '<b>3 · Send it back</b>Your agent gets your marks and makes the next version. It stacks beside the last.' },
+  { id: 'n1', title: 'step-1.md', note: true, x: 720, y: 30, color: NOTE_COLORS[0], rot: -1.5, html: '<b>1 · Your agent sends it</b>Pages, pictures, PDFs.' },
+  { id: 'n2', title: 'step-2.md', note: true, x: 960, y: 70, color: NOTE_COLORS[1], rot: 1.2, html: '<b>2 · You mark it up</b>Right on the card.' },
+  { id: 'n3', title: 'step-3.md', note: true, x: 1200, y: 30, color: NOTE_COLORS[2], rot: -0.8, html: '<b>3 · Send it back</b>v2 lands beside v1.' },
   { id: 'live', title: 'riso-mixer.html', x: 720, y: 300, cw: 400, live: true,
-    html: `<span class="eyebrow">Live card</span><h2>Pages your agent sends still work</h2>
-      <p>Press Run on the corner chip and this card is yours to use. Click off it and it’s a card again.</p>
+    html: `<h2>Pages your agent sends still work</h2>
+      <p>Press Run to use it.</p>
       <div class="print" id="mix-art"></div>
       <div class="mixer" style="display:grid;gap:8px">
         <label>dot size <input id="m-cell" type="range" min="3" max="14" value="7"><output id="o-cell">7</output></label>
@@ -1751,22 +1748,21 @@ const DEFS = [
   { id: 'p1', title: 'poster.html', key: 'poster', v: 1, x: 1200, y: 300, cw: 300, poster: { text: 'Keep it', variant: 0 } },
   { id: 'p2', title: 'poster.html', key: 'poster', v: 2, x: 1580, y: 300, cw: 300, poster: { text: 'Keep everything', variant: 1 } },
   { id: 'p3', title: 'poster.html', key: 'poster', v: 3, x: 1960, y: 300, cw: 300, poster: { text: 'Keep everything it makes', variant: 2 } },
-  { id: 'install', title: 'install.sh', x: 0, y: 1000, cw: 470,
-    html: `<span class="eyebrow">Connect your agent</span><h2>Two lines, then ask it to send</h2>
+  { id: 'install', title: 'install.sh', x: 0, y: 880, cw: 470,
+    html: `<h2>Two lines, then ask it to send</h2>
       <div class="seg" id="iseg"><button aria-pressed="true" data-t="code">Claude Code</button><button aria-pressed="false" data-t="codex">Codex</button><button aria-pressed="false" data-t="send">pi · any shell</button></div>
-      <pre id="icode"></pre>
-      <p>Or skip setup: start Claude Code, Codex or pi from Clipbook’s own terminal, beside the canvas. They’re connected already.</p>`,
+      <pre id="icode"></pre>`,
     init: () => { $$('#iseg button').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); setInstall(b.dataset.t); })); setInstall('code'); } },
-  { id: 'local', title: 'local.md', x: 560, y: 1020, cw: 300,
+  { id: 'local', title: 'local.md', x: 560, y: 900, cw: 300,
     html: `<div class="tilde">~/</div><h2>It’s your folder.</h2><div class="facts"><div>Books live on your Mac. No account, no cloud.</div><div>Live cards run boxed in. They can’t reach your books or your files.</div><div>Export any book as Markdown or PDF, in reading order.</div></div>` },
-  { id: 'download', title: 'download.html', x: 940, y: 1020, cw: 420,
+  { id: 'download', title: 'download.html', x: 940, y: 900, cw: 420,
     html: `<div class="print" id="icon-art" style="width:96px"></div><h2>Get Clipbook</h2>
-      <p>For Mac. Free and MIT licensed. A packaged build is on the way; today it builds from source in two lines.</p>
+      <p>Free, for Mac. Builds from source for now.</p>
       <pre><button class="cp" data-copy="npm install && cd desktop/src-tauri && cargo run">Copy</button>npm install
 cd desktop/src-tauri &amp;&amp; cargo run</pre>
       <div class="row"><a class="pbtn" href="${SITE}" target="_blank" rel="noopener">Open on GitHub</a><span style="font-size:12px;color:#6b665d">Node 22+ and Rust</span></div>`,
     init: () => makePrint($('#icon-art'), 96, 96, drawIcon, { cell: 3, seed: 4 }) },
-  { id: 'n4', title: 'try-it.md', note: true, x: 1440, y: 1030, color: NOTE_COLORS[3], rot: 1.6, w: 240, h: 200, html: '<b>Try it here</b>Drag a card. Draw on one with the pen. Press <u>T</u> and drag back through the day.' },
+  { id: 'n4', title: 'try-it.md', note: true, x: 1440, y: 910, color: NOTE_COLORS[3], rot: 1.6, w: 240, h: 200, html: '<b>Try it</b>Drag a card. Press <u>T</u> to scrub back.' },
 ];
 const ORDER = ['n1', 'n2', 'n3', 'live', 'p1', 'p2', 'p3', 'install', 'local', 'download', 'n4'];
 const LINKS = [['n1', 'n2'], ['n2', 'n3'], ['p1', 'p2'], ['p2', 'p3']];
