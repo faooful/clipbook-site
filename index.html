@@ -1095,6 +1095,12 @@ body{position:fixed;inset:0;height:auto;padding:env(safe-area-inset-top,0px) env
 .pbtn:hover{background:#000}
 .qbtn{height:34px;padding:0 12px;border-radius:8px;border:1px solid #d3cfc6;color:#1f1d1a;display:inline-flex;align-items:center;font-size:13.5px;text-decoration:none}
 .qbtn:hover{background:rgba(31,29,26,.06)}
+.art-body .loop{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.art-body .loop li{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;background:#f1eee7;border:1px solid #e1ded7;font:600 13.5px/1.25 var(--sans);color:#1f1d1a}
+.art-body .loop b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2b3bf5;color:#fff;font:700 12px/1 var(--sans)}
+.art-body .loop li:nth-child(2) b{background:#c8402e}
+.art-body .hint{font-size:12.5px;color:#6b665d}
+@media (max-width:700px){.art-body .loop{grid-template-columns:1fr;gap:5px}.art-body .loop li{padding:5px 8px}}
 .art-body pre{margin:0;padding:11px 12px;border-radius:8px;background:#f1eee7;border:1px solid #e1ded7;font:11.5px/1.6 var(--mono);color:#2b2823;white-space:pre-wrap;word-break:break-word;position:relative}
 .art-body pre i{font-style:normal;color:#8a857b}
 .art-body pre .cp{position:absolute;top:6px;right:6px;height:22px;padding:0 8px;border-radius:6px;background:rgba(31,29,26,.1);font:11px var(--sans);color:#1f1d1a}
@@ -1704,14 +1710,16 @@ const INSTALL = {
 const DEFS = [
   { id: 'hero', title: 'hero.html', x: 0, y: 0, cw: mq.matches ? 380 : 620,
     html: `<div class="print" id="hero-art"></div>
-      <span class="eyebrow">A local canvas for Claude Code, Codex and pi</span>
+      <span class="eyebrow">A Mac app for Claude Code, Codex and pi</span>
       <h1>Give any agent a local canvas, and <em>keep everything it makes.</em></h1>
-      <p class="lead">This page is a Clipbook book. An agent built it by sending cards, one per section, and they’re still here. Drag them around, draw on them, or press T and scrub back through the day.</p>
-      <div class="row"><button class="pbtn" data-go="download">Get Clipbook</button><button class="qbtn" data-act="replay">Watch it build again</button></div>`,
+      <p class="lead">When your coding agent makes a prototype, a page or a picture, it sends it to Clipbook as a card. You look at it, mark it up, and send it back. Every version stays, in a folder on your Mac.</p>
+      <ol class="loop"><li><b>1</b><span>Your agent sends it</span></li><li><b>2</b><span>You mark it up</span></li><li><b>3</b><span>It goes back to the agent</span></li></ol>
+      <div class="row"><button class="pbtn" data-go="download">Get Clipbook</button><button class="qbtn" data-act="replay">Watch it build again</button></div>
+      <p class="hint">This page is a Clipbook book too: an agent sent each section as a card. Drag them around, or press T to scrub back.</p>`,
     init: () => makePrint($('#hero-art'), 600, 270, drawHero, { cell: 4.2, seed: 1 }) },
-  { id: 'n1', title: 'step-1.md', note: true, x: 720, y: 30, color: NOTE_COLORS[0], rot: -1.5, html: '<b>1 · Connect an agent</b>The Claude Code plugin, the MCP server, or <code>clipbook send</code> from any shell.' },
-  { id: 'n2', title: 'step-2.md', note: true, x: 960, y: 70, color: NOTE_COLORS[1], rot: 1.2, html: '<b>2 · It sends what it makes</b>Pages, pictures, PDFs and docs land here as cards, the moment they exist.' },
-  { id: 'n3', title: 'step-3.md', note: true, x: 1200, y: 30, color: NOTE_COLORS[2], rot: -0.8, html: '<b>3 · You keep all of it</b>Every send again stacks as the next version, with an arrow from the last.' },
+  { id: 'n1', title: 'step-1.md', note: true, x: 720, y: 30, color: NOTE_COLORS[0], rot: -1.5, html: '<b>1 · Your agent sends it</b>Prototypes, pages, screenshots and PDFs land here as cards the moment it makes them.' },
+  { id: 'n2', title: 'step-2.md', note: true, x: 960, y: 70, color: NOTE_COLORS[1], rot: 1.2, html: '<b>2 · You mark it up</b>Circle things, scribble, write a note right on the card. No describing it in chat.' },
+  { id: 'n3', title: 'step-3.md', note: true, x: 1200, y: 30, color: NOTE_COLORS[2], rot: -0.8, html: '<b>3 · Send it back</b>Your agent gets your marks and makes the next version. It stacks beside the last.' },
   { id: 'live', title: 'riso-mixer.html', x: 720, y: 300, cw: 400, live: true,
     html: `<span class="eyebrow">Live card</span><h2>Pages your agent sends still work</h2>
       <p>Press Run on the corner chip and this card is yours to use. Click off it and it’s a card again.</p>
