@@ -79,13 +79,18 @@ h2{margin:0 0 14px;font:650 40px/1.05 var(--sans);letter-spacing:-.035em}
 .end{text-align:center;padding:170px 0 60px}
 .end h2{font-size:52px}
 .end p{color:var(--mute);margin:0 0 26px}
+.dl{display:inline-flex;align-items:center;gap:10px;padding:14px 26px 15px 22px;border-radius:999px;background:var(--ink);color:var(--ground);font:600 19px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;transition:scale .15s}
+.dl:hover{scale:1.03}.dl:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.dl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl-more{margin:16px 0 0;font-size:15px;color:var(--mute)}.dl-more a{color:var(--mute)}
+.top-dl{margin-left:auto;margin-right:12px;font:550 15px/1 var(--sans);text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line)}.top-dl:hover{background:var(--panel)}
 .pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:600;text-decoration:none}
 footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;padding:40px 0 48px;border-top:1px solid var(--line)}
 @media (max-width:760px){.wrap{padding:0 18px}footer{flex-direction:column;gap:8px;padding:32px 0 40px}.hero{grid-template-columns:1fr;gap:20px;padding:56px 0 28px}h1{font-size:46px}.scene{height:300px;border-radius:20px}section.try{grid-template-columns:1fr;gap:28px;padding:90px 0 20px}.acc button{font-size:18px;padding:8px 20px 8px 8px}.acc .plus{width:34px;height:34px}.acc .plus svg{width:17px;height:17px}.acc .card{min-height:206px;grid-template-columns:40px 1fr;gap:2px 14px;padding:20px 20px 22px 16px;border-radius:24px}.acc .blob,.acc .blob svg{width:40px;height:40px}.acc h3{font-size:20px}.acc p{font-size:15px}.panel{border-radius:20px}.shot{padding:10px 10px 0}.shot img{border-radius:9px}.say{padding:14px 16px 16px}.say p{font-size:16.5px}.end{padding:110px 0 40px}.end h2{font-size:38px}}
 </style>
 
 <div class="wrap">
-  <header class="top"><a class="mark" href="./"><img src="favicon-128.png" alt="">Clipbook</a><button class="ink" id="ink" aria-label="Change the ink" title="Change the ink"><span><b></b><b></b></span></button></header>
+  <header class="top"><a class="mark" href="./"><img src="favicon-128.png" alt="">Clipbook</a><a class="top-dl" href="#get">Download</a><button class="ink" id="ink" aria-label="Change the ink" title="Change the ink"><span><b></b><b></b></span></button></header>
 
   <div class="hero">
     <div><h1>Keep what your agent makes, <span>and where it came from</span></h1></div>
@@ -101,7 +106,9 @@ footer{display:flex;justify-content:space-between;color:var(--mute);font-size:14
 
   <div class="end" id="get">
     <h2>Yours, in a folder on your Mac</h2>
-    <p>Free. Agents can add, never change or delete. Works with Claude Code, Codex and pi; the Mac download is on its way.</p>
+    <p>Free. Agents can add, never change or delete. Works with Claude Code, Codex and pi.</p>
+    <a class="dl" href="https://github.com/faooful/clipbook-site/releases/latest/download/Clipbook-mac-apple-silicon.dmg"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download for Mac</a>
+    <p class="dl-more">Apple silicon, macOS 11 or later · <a href="https://github.com/faooful/clipbook-site/releases/latest/download/Clipbook-mac-intel.dmg">Intel Mac</a> · <a href="https://github.com/faooful/clipbook-site/releases">All versions</a></p>
   </div>
   <footer><span class="foot-mark"><img src="favicon-32.png" alt="">Clipbook · made by Joe</span><span>For Claude Code, Codex and pi</span></footer>
 </div>
